@@ -1,6 +1,6 @@
 import { Building2, Calendar, Music, User } from 'lucide-react';
 
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/lib/utils';
 
 interface Activity {
   id: string;

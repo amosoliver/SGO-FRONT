@@ -3,49 +3,20 @@
 import { Building2, Calendar, Music, Users } from 'lucide-react';
 import { useState } from 'react';
 
-import { EventCard } from '@/src/components/event-card';
-import { Header } from '@/src/components/header';
-import { NaipesOverview } from '@/src/components/naipes-overview';
-import { QuickActions } from '@/src/components/quick-actions';
-import { Sidebar } from '@/src/components/sidebar';
-import { StatsCard } from '@/src/components/stats-card';
-import { Spinner } from '@/src/components/ui/spinner';
-import { useApiResource } from '@/src/hooks/use-api-resource';
-import { mapCoralItem, mapEventoItem, mapMusicaItem, mapNaipeItem, mapPessoaItem } from '@/src/lib/resource-mappers';
-import { cn } from '@/src/lib/utils';
+import { EventCard } from '@/app/eventos/components/event-card';
+import { Spinner } from '@/components/ui/spinner';
+import { cn } from '@/lib/utils';
+import { Header } from '@/shared/layout/header';
+import { Sidebar } from '@/shared/layout/sidebar';
 
-const pessoaEndpoints = ['g_pessoa_naipes'];
-const eventoEndpoints = ['m_eventos'];
-const musicaEndpoints = ['m_musicas'];
-const coralEndpoints = ['c_corais'];
-const naipeEndpoints = ['g_naipes'];
+import { useDashboardMetrics } from '../hooks/use-dashboard-metrics';
+import { NaipesOverview } from './naipes-overview';
+import { QuickActions } from './quick-actions';
+import { StatsCard } from './stats-card';
 
 export default function DashboardPage() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const { data: pessoas } = useApiResource({
-    endpoints: pessoaEndpoints,
-    mapItem: mapPessoaItem,
-  });
-  const { data: eventos, isLoading: loadingEventos } = useApiResource({
-    endpoints: eventoEndpoints,
-    mapItem: mapEventoItem,
-  });
-  const { data: musicas } = useApiResource({
-    endpoints: musicaEndpoints,
-    mapItem: mapMusicaItem,
-  });
-  const { data: corais } = useApiResource({
-    endpoints: coralEndpoints,
-    mapItem: mapCoralItem,
-  });
-  const {
-    data: naipes,
-    isLoading: loadingNaipes,
-    error: naipesError,
-  } = useApiResource({
-    endpoints: naipeEndpoints,
-    mapItem: mapNaipeItem,
-  });
+  const { corais, eventos, isLoadingEventos: loadingEventos, isLoadingNaipes: loadingNaipes, musicas, naipes, naipesError, pessoas } = useDashboardMetrics();
 
   return (
     <div className="bg-background min-h-screen">

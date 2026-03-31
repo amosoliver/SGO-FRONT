@@ -1,9 +1,9 @@
 'use client';
 
-import { Spinner } from '@/src/components/ui/spinner';
-import { useApiResource } from '@/src/hooks/use-api-resource';
-import { mapNaipeItem, type NaipeItem } from '@/src/lib/resource-mappers';
-import { cn } from '@/src/lib/utils';
+import { Spinner } from '@/components/ui/spinner';
+import { mapNaipeItem, type NaipeItem } from '@/lib/resource-mappers';
+import { cn } from '@/lib/utils';
+import { useApiResource } from '@/shared/hooks/use-api-resource';
 
 interface NaipesOverviewProps {
   naipes?: NaipeItem[];
