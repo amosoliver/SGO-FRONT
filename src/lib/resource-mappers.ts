@@ -1,4 +1,4 @@
-import { ApiRecord, formatDateTime, getBoolean, getDate, getNumber, getRecord, getString } from '@/src/lib/api';
+import { ApiRecord, formatDateTime, getBoolean, getDate, getNumber, getRecord, getString } from '@/services/api';
 
 export interface NaipeItem {
   [key: string]: unknown;

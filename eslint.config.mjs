@@ -1,5 +1,5 @@
-import { defineConfig } from 'eslint/config';
 import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin';
+import { defineConfig } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unusedImports from 'eslint-plugin-unused-imports';
