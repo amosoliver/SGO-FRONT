@@ -3,21 +3,21 @@
 import { Filter, Plus, Search } from 'lucide-react';
 import { useState } from 'react';
 
-import { ApiErrorState } from '@/components/api-error-state';
-import { DataTable } from '@/components/data-table';
-import { Header } from '@/components/header';
-import { NaipeBadge } from '@/components/naipe-badge';
-import { ResourceActionDropdown } from '@/components/resource-action-dropdown';
-import { ResourceFormDialog, type ResourceFormField } from '@/components/resource-form-dialog';
-import { Sidebar } from '@/components/sidebar';
-import { useSweetAlert } from '@/components/sweet-alert-provider';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Spinner } from '@/components/ui/spinner';
-import { useApiResource } from '@/hooks/use-api-resource';
-import { apiResourceRequest, getErrorDescription, getErrorPresentation } from '@/lib/api';
-import { mapPessoaItem, matchesSearch } from '@/lib/resource-mappers';
-import { cn } from '@/lib/utils';
+import { ApiErrorState } from '@/src/components/api-error-state';
+import { DataTable } from '@/src/components/data-table';
+import { Header } from '@/src/components/header';
+import { NaipeBadge } from '@/src/components/naipe-badge';
+import { ResourceActionDropdown } from '@/src/components/resource-action-dropdown';
+import { ResourceFormDialog, type ResourceFormField } from '@/src/components/resource-form-dialog';
+import { Sidebar } from '@/src/components/sidebar';
+import { useSweetAlert } from '@/src/components/sweet-alert-provider';
+import { Button } from '@/src/components/ui/button';
+import { Input } from '@/src/components/ui/input';
+import { Spinner } from '@/src/components/ui/spinner';
+import { useApiResource } from '@/src/hooks/use-api-resource';
+import { apiResourceRequest, getErrorDescription, getErrorPresentation } from '@/src/lib/api';
+import { mapPessoaItem, matchesSearch } from '@/src/lib/resource-mappers';
+import { cn } from '@/src/lib/utils';
 
 const pessoaEndpoints = ['g_pessoa_naipes'];
 const pessoaFields: ResourceFormField[] = [

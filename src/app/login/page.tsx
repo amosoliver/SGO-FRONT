@@ -3,10 +3,10 @@
 import { LogIn } from 'lucide-react';
 import { startTransition, useState } from 'react';
 
-import { ApiErrorState } from '@/components/api-error-state';
-import { useAuth } from '@/components/auth-provider';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { ApiErrorState } from '@/src/components/api-error-state';
+import { useAuth } from '@/src/components/auth-provider';
+import { Button } from '@/src/components/ui/button';
+import { Input } from '@/src/components/ui/input';
 
 export default function LoginPage() {
   const { login } = useAuth();

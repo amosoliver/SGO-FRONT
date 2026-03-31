@@ -3,24 +3,24 @@
 import { AlertCircle, CheckCircle2, Filter, Plus, Search, Shield, UserSearch } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
-import { ApiErrorState } from '@/components/api-error-state';
-import { DataTable } from '@/components/data-table';
-import { Header } from '@/components/header';
-import { ResourceActionDropdown } from '@/components/resource-action-dropdown';
-import { Sidebar } from '@/components/sidebar';
-import { useSweetAlert } from '@/components/sweet-alert-provider';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Spinner } from '@/components/ui/spinner';
-import { useApiResource } from '@/hooks/use-api-resource';
-import { type ApiRecord, apiResourceRequest, extractCollection, getErrorDescription, getErrorPresentation, getString } from '@/lib/api';
-import { mapUsuarioItem, matchesSearch } from '@/lib/resource-mappers';
-import { cn } from '@/lib/utils';
+import { ApiErrorState } from '@/src/components/api-error-state';
+import { DataTable } from '@/src/components/data-table';
+import { Header } from '@/src/components/header';
+import { ResourceActionDropdown } from '@/src/components/resource-action-dropdown';
+import { Sidebar } from '@/src/components/sidebar';
+import { useSweetAlert } from '@/src/components/sweet-alert-provider';
+import { Alert, AlertDescription, AlertTitle } from '@/src/components/ui/alert';
+import { Button } from '@/src/components/ui/button';
+import { Checkbox } from '@/src/components/ui/checkbox';
+import { Input } from '@/src/components/ui/input';
+import { Label } from '@/src/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/src/components/ui/select';
+import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from '@/src/components/ui/sheet';
+import { Spinner } from '@/src/components/ui/spinner';
+import { useApiResource } from '@/src/hooks/use-api-resource';
+import { type ApiRecord, apiResourceRequest, extractCollection, getErrorDescription, getErrorPresentation, getString } from '@/src/lib/api';
+import { mapUsuarioItem, matchesSearch } from '@/src/lib/resource-mappers';
+import { cn } from '@/src/lib/utils';
 
 const perfilColors: Record<string, string> = {
   Administrador: 'bg-red-500/20 text-red-400 border-red-500/30',

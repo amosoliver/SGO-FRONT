@@ -3,16 +3,16 @@
 import { Building2, Calendar, Music, Users } from 'lucide-react';
 import { useState } from 'react';
 
-import { EventCard } from '@/components/event-card';
-import { Header } from '@/components/header';
-import { NaipesOverview } from '@/components/naipes-overview';
-import { QuickActions } from '@/components/quick-actions';
-import { Sidebar } from '@/components/sidebar';
-import { StatsCard } from '@/components/stats-card';
-import { Spinner } from '@/components/ui/spinner';
-import { useApiResource } from '@/hooks/use-api-resource';
-import { mapCoralItem, mapEventoItem, mapMusicaItem, mapNaipeItem, mapPessoaItem } from '@/lib/resource-mappers';
-import { cn } from '@/lib/utils';
+import { EventCard } from '@/src/components/event-card';
+import { Header } from '@/src/components/header';
+import { NaipesOverview } from '@/src/components/naipes-overview';
+import { QuickActions } from '@/src/components/quick-actions';
+import { Sidebar } from '@/src/components/sidebar';
+import { StatsCard } from '@/src/components/stats-card';
+import { Spinner } from '@/src/components/ui/spinner';
+import { useApiResource } from '@/src/hooks/use-api-resource';
+import { mapCoralItem, mapEventoItem, mapMusicaItem, mapNaipeItem, mapPessoaItem } from '@/src/lib/resource-mappers';
+import { cn } from '@/src/lib/utils';
 
 const pessoaEndpoints = ['g_pessoa_naipes'];
 const eventoEndpoints = ['m_eventos'];

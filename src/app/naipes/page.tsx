@@ -3,18 +3,18 @@
 import { Plus, Users } from 'lucide-react';
 import { useState } from 'react';
 
-import { ApiErrorState } from '@/components/api-error-state';
-import { Header } from '@/components/header';
-import { ResourceActionDropdown } from '@/components/resource-action-dropdown';
-import { ResourceFormDialog, type ResourceFormField } from '@/components/resource-form-dialog';
-import { Sidebar } from '@/components/sidebar';
-import { useSweetAlert } from '@/components/sweet-alert-provider';
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
-import { useApiResource } from '@/hooks/use-api-resource';
-import { apiResourceRequest, getErrorDescription, getErrorPresentation } from '@/lib/api';
-import { mapNaipeItem, matchesSearch } from '@/lib/resource-mappers';
-import { cn } from '@/lib/utils';
+import { ApiErrorState } from '@/src/components/api-error-state';
+import { Header } from '@/src/components/header';
+import { ResourceActionDropdown } from '@/src/components/resource-action-dropdown';
+import { ResourceFormDialog, type ResourceFormField } from '@/src/components/resource-form-dialog';
+import { Sidebar } from '@/src/components/sidebar';
+import { useSweetAlert } from '@/src/components/sweet-alert-provider';
+import { Button } from '@/src/components/ui/button';
+import { Spinner } from '@/src/components/ui/spinner';
+import { useApiResource } from '@/src/hooks/use-api-resource';
+import { apiResourceRequest, getErrorDescription, getErrorPresentation } from '@/src/lib/api';
+import { mapNaipeItem, matchesSearch } from '@/src/lib/resource-mappers';
+import { cn } from '@/src/lib/utils';
 
 const naipeEndpoints = ['g_naipes'];
 const naipeFields: ResourceFormField[] = [{ name: 'descricao', label: 'Descrição', required: true, placeholder: 'Descrição do naipe', cols: 2 }];

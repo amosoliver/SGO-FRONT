@@ -3,13 +3,13 @@
 import { Music2 } from 'lucide-react';
 import { useState } from 'react';
 
-import { ResourceActionDropdown } from '@/components/resource-action-dropdown';
-import { ResourceFormDialog, type ResourceFormField } from '@/components/resource-form-dialog';
-import { ResourceTablePage } from '@/components/resource-table-page';
-import { useSweetAlert } from '@/components/sweet-alert-provider';
-import { useApiResource } from '@/hooks/use-api-resource';
-import { apiResourceRequest, getErrorDescription, getErrorPresentation } from '@/lib/api';
-import { mapCoralItem, matchesSearch } from '@/lib/resource-mappers';
+import { ResourceActionDropdown } from '@/src/components/resource-action-dropdown';
+import { ResourceFormDialog, type ResourceFormField } from '@/src/components/resource-form-dialog';
+import { ResourceTablePage } from '@/src/components/resource-table-page';
+import { useSweetAlert } from '@/src/components/sweet-alert-provider';
+import { useApiResource } from '@/src/hooks/use-api-resource';
+import { apiResourceRequest, getErrorDescription, getErrorPresentation } from '@/src/lib/api';
+import { mapCoralItem, matchesSearch } from '@/src/lib/resource-mappers';
 
 const statusClassName: Record<string, string> = {
   Ativo: 'bg-primary/20 text-primary',
