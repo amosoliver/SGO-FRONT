@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-import { useAuth } from '@/src/components/auth-provider';
-import { Button } from '@/src/components/ui/button';
-import { cn } from '@/src/lib/utils';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth/providers/auth-provider';
+import { cn } from '@/lib/utils';
 
 const menuItems = [
   {

@@ -2,13 +2,13 @@
 
 import { MoreHorizontal, Plus, Search } from 'lucide-react';
 
-import { ApiErrorState } from '@/src/components/api-error-state';
-import { AppShell } from '@/src/components/app-shell';
-import { DataTable } from '@/src/components/data-table';
-import { Button } from '@/src/components/ui/button';
-import { Input } from '@/src/components/ui/input';
-import { Spinner } from '@/src/components/ui/spinner';
-import { cn } from '@/src/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Spinner } from '@/components/ui/spinner';
+import { cn } from '@/lib/utils';
+import { DataTable } from '@/shared/components/data-display/data-table';
+import { ApiErrorState } from '@/shared/components/feedback/api-error-state';
+import { AppShell } from '@/shared/layout/app-shell';
 
 type ResourceRow = {
   id: string | number;

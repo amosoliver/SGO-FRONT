@@ -2,7 +2,7 @@
 
 import { AlertCircle, ShieldAlert, WifiOff } from 'lucide-react';
 
-import { getErrorPresentation } from '@/src/lib/api';
+import { getErrorPresentation } from '@/services/api';
 
 interface ApiErrorStateProps {
   error: unknown;

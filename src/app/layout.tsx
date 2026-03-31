@@ -4,10 +4,10 @@ import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
-import { AuthProvider } from '@/src/components/auth-provider';
-import { AuthShell } from '@/src/components/auth-shell';
-import { SweetAlertProvider } from '@/src/components/sweet-alert-provider';
-import { ThemeProvider } from '@/src/components/theme-provider';
+import { AuthShell } from '@/features/auth/components/auth-shell';
+import { AuthProvider } from '@/features/auth/providers/auth-provider';
+import { SweetAlertProvider } from '@/shared/providers/sweet-alert-provider';
+import { ThemeProvider } from '@/shared/providers/theme-provider';
 
 const _geist = Geist({ subsets: ['latin'] });
 const _geistMono = Geist_Mono({ subsets: ['latin'] });

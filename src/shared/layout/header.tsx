@@ -1,6 +1,6 @@
 'use client';
 
-import { ThemeToggle } from '@/src/components/theme-toggle';
+import { ThemeToggle } from '@/shared/components/theme/theme-toggle';
 
 interface HeaderProps {
   title: string;

@@ -1,7 +1,7 @@
 'use client';
 
-import { useAuth } from '@/src/components/auth-provider';
-import { Spinner } from '@/src/components/ui/spinner';
+import { Spinner } from '@/components/ui/spinner';
+import { useAuth } from '@/features/auth/providers/auth-provider';
 
 export function AuthShell({ children }: { children: React.ReactNode }) {
   const { isLoading } = useAuth();

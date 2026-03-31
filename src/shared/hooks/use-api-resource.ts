@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { ApiRecord, fetchCollection, getErrorPresentation } from '@/src/lib/api';
+import { ApiRecord, fetchCollection, getErrorPresentation } from '@/services/api';
 
 interface UseApiResourceOptions<T> {
   endpoints: string[];

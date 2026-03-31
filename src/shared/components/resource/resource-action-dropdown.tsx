@@ -2,8 +2,8 @@
 
 import { Cog, type LucideIcon, Pencil, Trash2 } from 'lucide-react';
 
-import { Button } from '@/src/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/src/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 interface ResourceActionDropdownProps {
   onEdit: () => void;

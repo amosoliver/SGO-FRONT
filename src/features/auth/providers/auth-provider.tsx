@@ -3,16 +3,9 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useContext, useEffect, useMemo, useSyncExternalStore } from 'react';
 
-import { apiRequest, getUnauthorizedEventName } from '@/src/lib/api';
-import { type AuthStateSnapshot, type AuthUser, clearSession, readStoredAuthState, storeSession, subscribeToAuthState } from '@/src/lib/auth';
-
-interface LoginResponse {
-  data?: {
-    access_token?: string;
-    refresh_token?: string;
-    user?: AuthUser;
-  };
-}
+import { loginWithCpf } from '@/features/auth/services/auth-service';
+import { type AuthStateSnapshot, type AuthUser, clearSession, readStoredAuthState, storeSession, subscribeToAuthState } from '@/features/auth/services/auth-storage';
+import { getUnauthorizedEventName } from '@/services/api';
 
 interface AuthContextValue {
   isAuthenticated: boolean;
@@ -33,15 +26,6 @@ const EMPTY_AUTH_STATE: AuthStateSnapshot = {
 
 function subscribeToHydration(_callback: () => void) {
   return () => {};
-}
-
-function buildLoginPayload(login: string, password: string) {
-  const normalizedCpf = login.trim().replace(/\D/g, '');
-
-  return {
-    cpf: normalizedCpf,
-    password,
-  };
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -91,13 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isLoading,
       user: authState.user,
       async login(login, password) {
-        const payload = await apiRequest<LoginResponse>('login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(buildLoginPayload(login, password)),
-        });
+        const payload = await loginWithCpf(login, password);
 
         const accessToken = payload?.data?.access_token;
         const refreshToken = payload?.data?.refresh_token;

@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
-import { Header } from '@/src/components/header';
-import { Sidebar } from '@/src/components/sidebar';
-import { cn } from '@/src/lib/utils';
+import { cn } from '@/lib/utils';
+import { Header } from '@/shared/layout/header';
+import { Sidebar } from '@/shared/layout/sidebar';
 
 interface AppShellProps {
   title: string;

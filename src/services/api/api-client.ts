@@ -1,3 +1,5 @@
+import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from '@/features/auth/services/auth-storage';
+
 export type ApiRecord = Record<string, unknown>;
 
 const DEFAULT_COLLECTION_KEYS = ['data', 'items', 'results', 'content', 'rows'] as const;
@@ -275,8 +277,8 @@ export function buildRequestHeaders(extraHeaders?: HeadersInit) {
   const headers = new Headers(extraHeaders);
 
   if (typeof window !== 'undefined') {
-    const token = window.localStorage.getItem('sgo_access_token');
-    const refreshToken = window.localStorage.getItem('sgo_refresh_token');
+    const token = window.localStorage.getItem(ACCESS_TOKEN_KEY);
+    const refreshToken = window.localStorage.getItem(REFRESH_TOKEN_KEY);
 
     if (token) {
       headers.set('Authorization', `Bearer ${token}`);
