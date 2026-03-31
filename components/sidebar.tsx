@@ -15,6 +15,8 @@ import {
   ChevronRight,
   Mic2,
   Shield,
+  KeyRound,
+  LockKeyhole,
   Menu,
   X,
   Building2,
@@ -81,6 +83,16 @@ const menuItems = [
     title: "Usuários",
     href: "/usuarios",
     icon: Shield,
+  },
+  {
+    title: "Perfis",
+    href: "/perfis",
+    icon: KeyRound,
+  },
+  {
+    title: "Permissões",
+    href: "/permissoes",
+    icon: LockKeyhole,
   },
   {
     title: "Configurações",

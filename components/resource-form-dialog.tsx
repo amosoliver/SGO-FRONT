@@ -71,6 +71,7 @@ interface ResourceFormDialogProps {
 }
 
 type FormValues = Record<string, string | boolean>
+type ReferenceRecords = Record<string, Record<string, unknown>[]>
 
 function buildSchema(fields: ResourceFormField[]) {
   const shape: Record<string, z.ZodTypeAny> = {}
@@ -81,21 +82,17 @@ function buildSchema(fields: ResourceFormField[]) {
       continue
     }
 
-    let validator: z.ZodTypeAny = z.string()
-
     if (field.required) {
-      validator = validator.trim().min(1, `${field.label} é obrigatório`)
+      shape[field.name] = z.string().trim().min(1, `${field.label} é obrigatório`)
     } else {
-      validator = z.string().optional().transform((value) => value ?? "")
+      shape[field.name] = z.string().optional().transform((value) => value ?? "")
     }
 
     if (field.type === "email") {
-      validator = field.required
+      shape[field.name] = field.required
         ? z.string().trim().min(1, `${field.label} é obrigatório`).email("Informe um e-mail válido")
         : z.string().trim().email("Informe um e-mail válido").or(z.literal(""))
     }
-
-    shape[field.name] = validator
   }
 
   return z.object(shape)
@@ -168,6 +165,18 @@ function resolveOptions(field: ResourceFormField, records: Record<string, Record
   }))
 }
 
+async function loadReferenceRecords(endpoints: string[]) {
+  const results = await Promise.allSettled(
+    endpoints.map(async (endpoint) => [endpoint, await fetchResourceCollection(endpoint)] as const)
+  )
+
+  const loadedEntries = results
+    .filter((result): result is PromiseFulfilledResult<readonly [string, Record<string, unknown>[]]> => result.status === "fulfilled")
+    .map((result) => result.value)
+
+  return Object.fromEntries(loadedEntries) as ReferenceRecords
+}
+
 export function ResourceFormDialog({
   open,
   title,
@@ -179,7 +188,7 @@ export function ResourceFormDialog({
   submitLabel = "Salvar",
   submittingLabel = "Salvando...",
 }: ResourceFormDialogProps) {
-  const [referenceRecords, setReferenceRecords] = useState<Record<string, Record<string, unknown>[]>>({})
+  const [referenceRecords, setReferenceRecords] = useState<ReferenceRecords>({})
   const schema = useMemo(() => buildSchema(fields), [fields])
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -206,12 +215,10 @@ export function ResourceFormDialog({
     let ignore = false
 
     async function loadReferences() {
-      const entries = await Promise.all(
-        endpoints.map(async (endpoint) => [endpoint, await fetchResourceCollection(endpoint)] as const)
-      )
+      const nextRecords = await loadReferenceRecords(endpoints)
 
       if (!ignore) {
-        setReferenceRecords(Object.fromEntries(entries))
+        setReferenceRecords(nextRecords)
       }
     }
 

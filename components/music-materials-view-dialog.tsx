@@ -38,13 +38,14 @@ export function MusicMaterialsViewDialog({
     }
 
     let ignore = false
+    const currentMusicId = musicId
 
     async function loadMaterials() {
       setIsLoading(true)
       setError(null)
 
       try {
-        const query = new URLSearchParams({ "q[m_musica_id_eq]": musicId }).toString()
+        const query = new URLSearchParams({ "q[m_musica_id_eq]": currentMusicId }).toString()
         const payload = await apiResourceRequest<ApiRecord>(`m_materiais?${query}`)
         const nestedMaterials = extractCollection(payload)
 

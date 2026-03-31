@@ -8,9 +8,10 @@ interface EventCardProps {
   obras: number
   status: "upcoming" | "today" | "past"
   actions?: React.ReactNode
+  footer?: React.ReactNode
 }
 
-export function EventCard({ title, date, location, obras, status, actions }: EventCardProps) {
+export function EventCard({ title, date, location, obras, status, actions, footer }: EventCardProps) {
   return (
     <div
       className={cn(
@@ -54,6 +55,7 @@ export function EventCard({ title, date, location, obras, status, actions }: Eve
         </div>
         {actions ? <div className="shrink-0">{actions}</div> : null}
       </div>
+      {footer ? <div className="mt-4 border-t border-border pt-4">{footer}</div> : null}
     </div>
   )
 }

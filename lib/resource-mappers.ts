@@ -9,6 +9,7 @@ import {
 } from "@/lib/api"
 
 export interface NaipeItem {
+  [key: string]: unknown
   id: string
   nome: string
   descricao: string
@@ -20,12 +21,14 @@ export interface NaipeItem {
 }
 
 export interface InstrumentoItem {
+  [key: string]: unknown
   id: string
   descricao: string
   ordem: number
 }
 
 export interface InstrumentoNaipeItem {
+  [key: string]: unknown
   id: string
   instrumento: string
   naipe: string
@@ -35,6 +38,7 @@ export interface InstrumentoNaipeItem {
 }
 
 export interface PessoaItem {
+  [key: string]: unknown
   id: string
   nome: string
   email: string
@@ -53,6 +57,7 @@ export interface PessoaItem {
 }
 
 export interface EventoItem {
+  [key: string]: unknown
   id: string
   title: string
   date: string
@@ -66,7 +71,20 @@ export interface EventoItem {
   o_orquestra_id?: number
 }
 
+export interface EventoMusicaItem {
+  [key: string]: unknown
+  id: string
+  ordem?: number
+  m_evento_id?: number
+  m_musica_id?: number
+  musica: string
+  tonalidade: string
+  bpm?: number
+  duracao: string
+}
+
 export interface ObraItem {
+  [key: string]: unknown
   id: string
   titulo: string
   compositor: string
@@ -79,6 +97,7 @@ export interface ObraItem {
 }
 
 export interface MaterialItem {
+  [key: string]: unknown
   id: string
   descricao: string
   tipo: string
@@ -95,6 +114,7 @@ export interface MaterialItem {
 }
 
 export interface UsuarioItem {
+  [key: string]: unknown
   id: string
   nome: string
   email: string
@@ -105,7 +125,38 @@ export interface UsuarioItem {
   g_perfil_id?: number
 }
 
+export interface PerfilItem {
+  [key: string]: unknown
+  id: string
+  descricao: string
+  quantidadeUsuarios: number
+  quantidadePermissoes: number
+}
+
+export interface PermissaoItem {
+  [key: string]: unknown
+  id: string
+  controlador: string
+  acao: string
+  nomeControlador: string
+  nomeAcao: string
+  admin: boolean
+}
+
+export interface PerfilPermissaoItem {
+  [key: string]: unknown
+  id: string
+  g_perfil_id?: number
+  g_permissao_id?: number
+  perfil: string
+  permissao: string
+  controlador: string
+  acao: string
+  admin: boolean
+}
+
 export interface CoralItem {
+  [key: string]: unknown
   id: string
   nome: string
   cidade: string
@@ -118,6 +169,7 @@ export interface CoralItem {
 }
 
 export interface OrquestraItem {
+  [key: string]: unknown
   id: string
   nome: string
   maestro: string
@@ -130,6 +182,7 @@ export interface OrquestraItem {
 }
 
 export interface IgrejaItem {
+  [key: string]: unknown
   id: string
   nome: string
   cidade: string
@@ -143,6 +196,7 @@ export interface IgrejaItem {
 }
 
 export interface MusicaItem {
+  [key: string]: unknown
   id: string
   titulo: string
   compositor: string
@@ -250,7 +304,7 @@ function resolveEventStatus(date: Date | null): EventoItem["status"] {
   return date.getTime() < now ? "past" : "upcoming"
 }
 
-export function matchesSearch(item: Record<string, unknown>, search: string) {
+export function matchesSearch(item: object, search: string) {
   if (!search.trim()) {
     return true
   }
@@ -386,6 +440,31 @@ export function mapEventoItem(item: ApiRecord, index: number): EventoItem {
   }
 }
 
+export function mapEventoMusicaItem(item: ApiRecord, index: number): EventoMusicaItem {
+  const musicaRecord = getRecord(item, ["m_musica", "musica", "music"])
+
+  return {
+    id: getString(item, ["id", "uuid", "codigo"], String(index + 1)),
+    ordem: getNumber(item, ["ordem"], 0) || undefined,
+    m_evento_id: getNumber(item, ["m_evento_id"], 0) || undefined,
+    m_musica_id: musicaRecord
+      ? getNumber(musicaRecord, ["id"], getNumber(item, ["m_musica_id"], 0)) || undefined
+      : getNumber(item, ["m_musica_id"], 0) || undefined,
+    musica: musicaRecord
+      ? getString(musicaRecord, ["descricao", "nome", "titulo"], "Música não informada")
+      : getString(item, ["musica", "descricao"], "Música não informada"),
+    tonalidade: musicaRecord
+      ? getString(musicaRecord, ["tonalidade"], "")
+      : getString(item, ["tonalidade"], ""),
+    bpm: musicaRecord
+      ? getNumber(musicaRecord, ["bpm"], 0) || undefined
+      : getNumber(item, ["bpm"], 0) || undefined,
+    duracao: musicaRecord
+      ? normalizeTimeDuration(getString(musicaRecord, ["duracao"], "")) || "Sem duração"
+      : normalizeTimeDuration(getString(item, ["duracao"], "")) || "Sem duração",
+  }
+}
+
 export function mapObraItem(item: ApiRecord, index: number): ObraItem {
   return {
     id: getString(item, ["id", "uuid", "codigo"], String(index + 1)),
@@ -493,6 +572,56 @@ export function mapUsuarioItem(item: ApiRecord, index: number): UsuarioItem {
     g_perfil_id: perfilRecord
       ? getNumber(perfilRecord, ["id"], 0)
       : getNumber(item, ["g_perfil_id"], 0),
+  }
+}
+
+export function mapPerfilItem(item: ApiRecord, index: number): PerfilItem {
+  return {
+    id: getString(item, ["id", "uuid", "codigo"], String(index + 1)),
+    descricao: getString(item, ["descricao", "nome", "title"], `Perfil ${index + 1}`),
+    quantidadeUsuarios: getNumber(item, ["quantidade_usuarios", "usuarios", "users"], 0),
+    quantidadePermissoes: getNumber(item, ["quantidade_permissoes", "permissoes", "permissions"], 0),
+  }
+}
+
+export function mapPermissaoItem(item: ApiRecord, index: number): PermissaoItem {
+  return {
+    id: getString(item, ["id", "uuid", "codigo"], String(index + 1)),
+    controlador: getString(item, ["controlador", "controller"], ""),
+    acao: getString(item, ["acao", "action"], ""),
+    nomeControlador: getString(item, ["nome_controlador"], ""),
+    nomeAcao: getString(item, ["nome_acao"], ""),
+    admin: getBoolean(item, ["admin"], false),
+  }
+}
+
+export function mapPerfilPermissaoItem(item: ApiRecord, index: number): PerfilPermissaoItem {
+  const perfilRecord = getRecord(item, ["g_perfil", "perfil"])
+  const permissaoRecord = getRecord(item, ["g_permissao", "permissao"])
+
+  return {
+    id: getString(item, ["id", "uuid", "codigo"], String(index + 1)),
+    g_perfil_id: perfilRecord
+      ? getNumber(perfilRecord, ["id"], 0) || undefined
+      : getNumber(item, ["g_perfil_id"], 0) || undefined,
+    g_permissao_id: permissaoRecord
+      ? getNumber(permissaoRecord, ["id"], 0) || undefined
+      : getNumber(item, ["g_permissao_id"], 0) || undefined,
+    perfil: perfilRecord
+      ? getString(perfilRecord, ["descricao", "nome"], "Perfil")
+      : getString(item, ["perfil"], "Perfil"),
+    permissao: permissaoRecord
+      ? `${getString(permissaoRecord, ["nome_controlador"], getString(permissaoRecord, ["controlador"], ""))} / ${getString(permissaoRecord, ["nome_acao"], getString(permissaoRecord, ["acao"], ""))}`
+      : getString(item, ["permissao"], "Permissão"),
+    controlador: permissaoRecord
+      ? getString(permissaoRecord, ["controlador"], "")
+      : getString(item, ["controlador"], ""),
+    acao: permissaoRecord
+      ? getString(permissaoRecord, ["acao"], "")
+      : getString(item, ["acao"], ""),
+    admin: permissaoRecord
+      ? getBoolean(permissaoRecord, ["admin"], false)
+      : getBoolean(item, ["admin"], false),
   }
 }
 

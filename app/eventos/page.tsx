@@ -1,6 +1,7 @@
 "use client"
 
-import { CalendarDays, Filter, List, Plus, Search } from "lucide-react"
+import { CalendarDays, Filter, List, Music4, Plus, Search } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 import { EventCard } from "@/components/event-card"
@@ -52,6 +53,7 @@ const eventoFields: ResourceFormField[] = [
 ]
 
 export default function EventosPage() {
+  const router = useRouter()
   const [view, setView] = useState<"grid" | "list">("grid")
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [search, setSearch] = useState("")
@@ -67,9 +69,22 @@ export default function EventosPage() {
   const todayEvents = eventos.filter((item) => item.status === "today").length
   const upcomingEvents = eventos.filter((item) => item.status === "upcoming").length
 
+  function navigateToEventSongs(eventId: string) {
+    router.push(`/eventos/${eventId}/musicas`)
+  }
+
   async function handleSubmit(values: Record<string, unknown>) {
     try {
-      await apiResourceRequest(editingItem ? `m_eventos/${editingItem.id}` : "m_eventos", {
+      const response = await apiResourceRequest<{
+        data?: {
+          evento?: {
+            id?: number | string
+          }
+          gerenciamento_musicas?: {
+            m_evento_id?: number | string
+          }
+        }
+      }>(editingItem ? `m_eventos/${editingItem.id}` : "m_eventos", {
         method: editingItem ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -84,12 +99,24 @@ export default function EventosPage() {
       })
 
       await reload()
+      const createdEventId = String(
+        response?.data?.gerenciamento_musicas?.m_evento_id ??
+        response?.data?.evento?.id ??
+        ""
+      ).trim()
+      const shouldGoToSongs = !editingItem && createdEventId
       setEditingItem(null)
       await notify({
         title: editingItem ? "Evento atualizado" : "Evento criado",
-        description: "A operação foi concluída com sucesso.",
+        description: shouldGoToSongs
+          ? "A operação foi concluída com sucesso. Abrindo o gerenciamento de músicas do evento."
+          : "A operação foi concluída com sucesso.",
         tone: "success",
       })
+
+      if (shouldGoToSongs) {
+        navigateToEventSongs(createdEventId)
+      }
     } catch (apiError) {
       const presentation = getErrorPresentation(apiError)
       await notify({ title: presentation.title, description: getErrorDescription(apiError), tone: "error" })
@@ -224,12 +251,29 @@ export default function EventosPage() {
                   {...evento}
                   actions={
                     <ResourceActionDropdown
+                      actions={[
+                        {
+                          label: "Gerenciar músicas",
+                          icon: Music4,
+                          onSelect: () => navigateToEventSongs(evento.id),
+                        },
+                      ]}
                       onEdit={() => {
                         setEditingItem(evento)
                         setDialogOpen(true)
                       }}
                       onDelete={() => handleDelete(evento.id)}
                     />
+                  }
+                  footer={
+                    <Button
+                      variant="outline"
+                      className="w-full gap-2"
+                      onClick={() => navigateToEventSongs(evento.id)}
+                    >
+                      <Music4 className="h-4 w-4" />
+                      Gerenciar músicas do evento
+                    </Button>
                   }
                 />
               ))}

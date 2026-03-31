@@ -28,6 +28,15 @@ export function useApiResource<T>({
     let isMounted = true
 
     async function load() {
+      if (endpoints.length === 0) {
+        if (isMounted) {
+          setData([])
+          setError(null)
+          setIsLoading(false)
+        }
+        return
+      }
+
       try {
         setIsLoading(true)
         setError(null)
@@ -62,6 +71,13 @@ export function useApiResource<T>({
   }, [endpoints, mapItem])
 
   async function reload() {
+    if (endpoints.length === 0) {
+      setData([])
+      setError(null)
+      setIsLoading(false)
+      return
+    }
+
     try {
       setIsLoading(true)
       setError(null)
