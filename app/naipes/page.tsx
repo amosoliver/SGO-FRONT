@@ -157,9 +157,6 @@ export default function NaipesPage() {
                         <h3 className={cn("text-lg sm:text-xl font-bold", naipe.textColor)}>
                           {naipe.descricao}
                         </h3>
-                        <p className="text-xs sm:text-sm text-muted-foreground">
-                          Cadastro de naipe
-                        </p>
                       </div>
                     </div>
                     <ResourceActionDropdown

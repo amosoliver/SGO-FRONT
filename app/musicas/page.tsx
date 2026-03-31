@@ -271,7 +271,6 @@ export default function MusicasPage() {
               <div className="space-y-3">
                 <div>
                   <h3 className="text-lg font-semibold text-card-foreground">{musica.descricao ?? musica.titulo}</h3>
-                  <p className="text-sm text-muted-foreground">Cadastro de música</p>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
