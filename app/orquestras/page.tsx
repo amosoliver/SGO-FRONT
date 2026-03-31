@@ -107,7 +107,7 @@ export default function OrquestrasPage() {
     <>
       <ResourceTablePage
         title="Orquestras"
-        description="Tela do endpoint o_orquestras com times instrumentais, maestro e base local"
+        description="Acompanhe formações instrumentais, maestro e base local."
         searchPlaceholder="Buscar orquestra..."
         createLabel="Nova Orquestra"
         searchValue={search}
@@ -166,7 +166,7 @@ export default function OrquestrasPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar orquestra" : "Nova orquestra"}
-        description="Preencha os dados para salvar no endpoint o_orquestras."
+        description="Preencha os dados da orquestra."
         fields={orquestraFields}
         initialValues={editingItem ? { ...editingItem, descricao: editingItem.descricao ?? editingItem.nome } : { ativo: true }}
         onSubmit={handleSubmit}

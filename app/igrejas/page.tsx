@@ -90,7 +90,7 @@ export default function IgrejasPage() {
     <>
       <ResourceTablePage
         title="Igrejas"
-        description="Resumo do endpoint g_igrejas com polos, responsáveis e grupos vinculados"
+        description="Acompanhe polos, responsáveis e grupos vinculados."
         searchPlaceholder="Buscar igreja ou cidade..."
         createLabel="Nova Igreja"
         searchValue={search}
@@ -144,7 +144,7 @@ export default function IgrejasPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar igreja" : "Nova igreja"}
-        description="Preencha os dados para salvar no endpoint g_igrejas."
+        description="Preencha os dados da igreja."
         fields={igrejaFields}
         initialValues={editingItem ? { ...editingItem, descricao: editingItem.descricao ?? editingItem.nome } : { ativo: true }}
         onSubmit={handleSubmit}

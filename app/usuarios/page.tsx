@@ -277,7 +277,7 @@ export default function UsuariosPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar usuário" : "Novo usuário"}
-        description="Preencha os dados para salvar no endpoint g_usuarios."
+        description="Preencha os dados do usuário."
         fields={usuarioFields}
         initialValues={editingItem ?? { ativo: true }}
         onSubmit={handleSubmit}

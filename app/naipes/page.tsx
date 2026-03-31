@@ -191,7 +191,7 @@ export default function NaipesPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar naipe" : "Novo naipe"}
-        description="Preencha os dados para salvar no endpoint g_naipes."
+        description="Preencha os dados do naipe."
         fields={naipeFields}
         initialValues={editingItem ? { ...editingItem, descricao: editingItem.descricao ?? editingItem.nome } : {}}
         onSubmit={handleSubmit}

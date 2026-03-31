@@ -296,7 +296,7 @@ export default function PessoasPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar pessoa" : "Nova pessoa"}
-        description="Preencha os dados para salvar no endpoint g_pessoas."
+        description="Preencha os dados da pessoa."
         fields={pessoaFields}
         initialValues={editingItem ? { ...editingItem, descricao: editingItem.nome } : { ativo: true }}
         onSubmit={handleSubmit}

@@ -1,23 +1,31 @@
 "use client"
 
-import { Cog, Pencil, Trash2 } from "lucide-react"
+import { type LucideIcon, Cog, Pencil, Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
 interface ResourceActionDropdownProps {
   onEdit: () => void
   onDelete: () => void
+  actions?: Array<{
+    label: string
+    icon: LucideIcon
+    onSelect: () => void
+    destructive?: boolean
+  }>
 }
 
 export function ResourceActionDropdown({
   onEdit,
   onDelete,
+  actions = [],
 }: ResourceActionDropdownProps) {
   return (
     <DropdownMenu>
@@ -28,6 +36,17 @@ export function ResourceActionDropdown({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
+        {actions.map((action) => (
+          <DropdownMenuItem
+            key={action.label}
+            onClick={action.onSelect}
+            variant={action.destructive ? "destructive" : "default"}
+          >
+            <action.icon className="h-4 w-4" />
+            {action.label}
+          </DropdownMenuItem>
+        ))}
+        {actions.length > 0 ? <DropdownMenuSeparator /> : null}
         <DropdownMenuItem onClick={onEdit}>
           <Pencil className="h-4 w-4" />
           Editar

@@ -104,7 +104,7 @@ export default function InstrumentosNaipesPage() {
     <>
       <ResourceTablePage
         title="Instrumentos x Naipes"
-        description="Gerencie os vínculos do endpoint g_instrumentos_naipes."
+        description="Gerencie os vínculos entre instrumentos e naipes."
         searchPlaceholder="Buscar vínculo..."
         createLabel="Novo Vínculo"
         stats={[
@@ -154,7 +154,7 @@ export default function InstrumentosNaipesPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar vínculo" : "Novo vínculo"}
-        description="Preencha os dados para salvar no endpoint g_instrumentos_naipes."
+        description="Preencha os dados do vínculo entre instrumento e naipe."
         fields={instrumentoNaipeFields}
         initialValues={editingItem ?? {}}
         onSubmit={handleSubmit}

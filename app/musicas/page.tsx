@@ -1,10 +1,12 @@
 "use client"
 
-import { Music, Radio, TimerReset, Waves } from "lucide-react"
+import { FolderOpen, Music, Radio, TimerReset, Upload, Waves } from "lucide-react"
 import { useState } from "react"
 
 import { AppShell } from "@/components/app-shell"
 import { ApiErrorState } from "@/components/api-error-state"
+import { MusicMaterialsUploadDialog } from "@/components/music-materials-upload-dialog"
+import { MusicMaterialsViewDialog } from "@/components/music-materials-view-dialog"
 import { ResourceActionDropdown } from "@/components/resource-action-dropdown"
 import { ResourceFormDialog, type ResourceFormField } from "@/components/resource-form-dialog"
 import { useSweetAlert } from "@/components/sweet-alert-provider"
@@ -36,7 +38,11 @@ function normalizeDurationForApi(value: unknown) {
 export default function MusicasPage() {
   const [search, setSearch] = useState("")
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [uploadDialogOpen, setUploadDialogOpen] = useState(false)
+  const [materialsDialogOpen, setMaterialsDialogOpen] = useState(false)
   const [editingItem, setEditingItem] = useState<ReturnType<typeof mapMusicaItem> | null>(null)
+  const [uploadingItem, setUploadingItem] = useState<ReturnType<typeof mapMusicaItem> | null>(null)
+  const [viewingMaterialsItem, setViewingMaterialsItem] = useState<ReturnType<typeof mapMusicaItem> | null>(null)
   const { confirm, notify } = useSweetAlert()
   const { data: musicas, isLoading, error, reload } = useApiResource({
     endpoints: musicaEndpoints,
@@ -105,10 +111,68 @@ export default function MusicasPage() {
     }
   }
 
+  async function handleUploadMaterials(
+    materials: Array<{
+      descricao: string
+      tipo: string
+      g_instrumento_naipe_id: string
+      arquivo: File | null
+    }>
+  ) {
+    if (!uploadingItem) {
+      return
+    }
+
+    const invalidItem = materials.find(
+      (item) =>
+        !item.descricao.trim() ||
+        !item.tipo.trim() ||
+        !item.g_instrumento_naipe_id.trim() ||
+        !item.arquivo
+    )
+
+    if (invalidItem) {
+      await notify({
+        title: "Dados inválidos",
+        description: "Preencha descrição, tipo, vínculo instrumento x naipe e arquivo em todos os materiais.",
+        tone: "error",
+      })
+      throw new Error("Upload inválido")
+    }
+
+    const formData = new FormData()
+
+    materials.forEach((item) => {
+      formData.append("materiais[][descricao]", item.descricao.trim())
+      formData.append("materiais[][tipo]", item.tipo)
+      formData.append("materiais[][g_instrumento_naipe_id]", item.g_instrumento_naipe_id)
+      if (item.arquivo) {
+        formData.append("materiais[][arquivo]", item.arquivo)
+      }
+    })
+
+    try {
+      await apiResourceRequest(`m_musicas/${uploadingItem.id}/upload_materiais`, {
+        method: "POST",
+        body: formData,
+      })
+
+      await notify({
+        title: "Materiais enviados",
+        description: "Os arquivos foram enviados com sucesso para a música selecionada.",
+        tone: "success",
+      })
+    } catch (apiError) {
+      const presentation = getErrorPresentation(apiError)
+      await notify({ title: presentation.title, description: getErrorDescription(apiError), tone: "error" })
+      throw apiError
+    }
+  }
+
   return (
     <AppShell
       title="Músicas"
-      description="Gerencie os registros do endpoint m_musicas."
+      description="Gerencie as músicas cadastradas no sistema."
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
         <div className="relative">
@@ -177,6 +241,24 @@ export default function MusicasPage() {
                 </div>
                 <div className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                   <ResourceActionDropdown
+                    actions={[
+                      {
+                        label: "Ver materiais",
+                        icon: FolderOpen,
+                        onSelect: () => {
+                          setViewingMaterialsItem(musica)
+                          setMaterialsDialogOpen(true)
+                        },
+                      },
+                      {
+                        label: "Upload materiais",
+                        icon: Upload,
+                        onSelect: () => {
+                          setUploadingItem(musica)
+                          setUploadDialogOpen(true)
+                        },
+                      },
+                    ]}
                     onEdit={() => {
                       setEditingItem(musica)
                       setDialogOpen(true)
@@ -189,7 +271,7 @@ export default function MusicasPage() {
               <div className="space-y-3">
                 <div>
                   <h3 className="text-lg font-semibold text-card-foreground">{musica.descricao ?? musica.titulo}</h3>
-                  <p className="text-sm text-muted-foreground">Registro de m_musicas</p>
+                  <p className="text-sm text-muted-foreground">Cadastro de música</p>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
@@ -237,7 +319,7 @@ export default function MusicasPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar música" : "Nova música"}
-        description="Preencha os dados para salvar no endpoint m_musicas."
+        description="Preencha os dados da música."
         fields={musicaFields}
         initialValues={editingItem ? {
           descricao: editingItem.descricao ?? editingItem.titulo,
@@ -248,6 +330,30 @@ export default function MusicasPage() {
         onSubmit={handleSubmit}
         submitLabel={editingItem ? "Atualizar música" : "Criar música"}
         submittingLabel={editingItem ? "Atualizando..." : "Criando..."}
+      />
+
+      <MusicMaterialsUploadDialog
+        open={uploadDialogOpen}
+        onOpenChange={(open) => {
+          setUploadDialogOpen(open)
+          if (!open) {
+            setUploadingItem(null)
+          }
+        }}
+        musicTitle={uploadingItem?.descricao ?? uploadingItem?.titulo ?? "Música"}
+        onSubmit={handleUploadMaterials}
+      />
+
+      <MusicMaterialsViewDialog
+        open={materialsDialogOpen}
+        onOpenChange={(open) => {
+          setMaterialsDialogOpen(open)
+          if (!open) {
+            setViewingMaterialsItem(null)
+          }
+        }}
+        musicId={viewingMaterialsItem?.id}
+        musicTitle={viewingMaterialsItem?.descricao ?? viewingMaterialsItem?.titulo ?? "Música"}
       />
     </AppShell>
   )

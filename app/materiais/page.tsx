@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { useApiResource } from "@/hooks/use-api-resource"
-import { apiResourceRequest, getErrorDescription, getErrorPresentation } from "@/lib/api"
+import { apiResourceRequest, getErrorDescription, getErrorPresentation, getRecord, getString } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { mapMaterialItem, matchesSearch } from "@/lib/resource-mappers"
 
@@ -63,22 +63,24 @@ const materialFields: ResourceFormField[] = [
     cols: 2,
   },
   {
-    name: "g_naipe_id",
-    label: "Naipe",
+    name: "g_instrumento_naipe_id",
+    label: "Instrumento x Naipe",
     type: "select",
     required: true,
-    referenceEndpoint: "g_naipes",
-    referenceLabelKeys: ["descricao", "nome"],
+    referenceEndpoint: "g_instrumentos_naipes",
+    referenceOptionLabel: (record) => {
+      const instrumento = getRecord(record, ["g_instrumento", "instrumento"])
+      const naipe = getRecord(record, ["g_naipe", "naipe"])
+      const instrumentoLabel = instrumento
+        ? getString(instrumento, ["descricao", "nome"], "Instrumento")
+        : getString(record, ["instrumento"], "Instrumento")
+      const naipeLabel = naipe
+        ? getString(naipe, ["descricao", "nome"], "Naipe")
+        : getString(record, ["naipe"], "Naipe")
+      return `${instrumentoLabel} - ${naipeLabel}`
+    },
     valueType: "number",
-  },
-  {
-    name: "g_instrumento_id",
-    label: "Instrumento",
-    type: "select",
-    required: true,
-    referenceEndpoint: "g_instrumentos",
-    referenceLabelKeys: ["descricao", "nome"],
-    valueType: "number",
+    cols: 2,
   },
 ]
 
@@ -107,8 +109,7 @@ export default function MateriaisPage() {
             tipo: values.tipo,
             arquivo_url: values.arquivo_url,
             m_musica_id: values.m_musica_id,
-            g_naipe_id: values.g_naipe_id,
-            g_instrumento_id: values.g_instrumento_id,
+            g_instrumento_naipe_id: values.g_instrumento_naipe_id,
           },
         }),
       })
@@ -240,9 +241,14 @@ export default function MateriaisPage() {
                   },
                   { key: "m_musica_id", header: "Música", render: (item) => item.obra, className: "hidden md:table-cell" },
                   {
-                    key: "naipe",
-                    header: "Naipe",
-                    render: (item) => <NaipeBadge naipe={item.naipe} size="sm" />,
+                    key: "g_instrumento_naipe_id",
+                    header: "Instrumento x Naipe",
+                    render: (item) => (
+                      <div className="flex flex-col gap-1">
+                        <span className="text-sm font-medium text-card-foreground">{item.instrumento}</span>
+                        <NaipeBadge naipe={item.naipe} size="sm" />
+                      </div>
+                    ),
                     className: "hidden lg:table-cell",
                   },
                   {
@@ -277,7 +283,7 @@ export default function MateriaisPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar material" : "Novo material"}
-        description="Preencha os dados para salvar no endpoint m_materiais."
+        description="Preencha os dados do material."
         fields={materialFields}
         initialValues={editingItem ?? {}}
         onSubmit={handleSubmit}

@@ -83,7 +83,7 @@ export default function InstrumentosPage() {
     <>
       <ResourceTablePage
         title="Instrumentos"
-        description="Gerencie os registros do endpoint g_instrumentos."
+        description="Gerencie os instrumentos cadastrados no sistema."
         searchPlaceholder="Buscar instrumento..."
         createLabel="Novo Instrumento"
         stats={[
@@ -132,7 +132,7 @@ export default function InstrumentosPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar instrumento" : "Novo instrumento"}
-        description="Preencha os dados para salvar no endpoint g_instrumentos."
+        description="Preencha os dados do instrumento."
         fields={instrumentoFields}
         initialValues={editingItem ?? {}}
         onSubmit={handleSubmit}
@@ -142,4 +142,3 @@ export default function InstrumentosPage() {
     </>
   )
 }
-

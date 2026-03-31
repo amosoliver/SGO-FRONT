@@ -189,7 +189,7 @@ export default function ObrasPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar obra" : "Nova obra"}
-        description="Preencha os dados para salvar no endpoint m_musicas."
+        description="Preencha os dados da obra."
         fields={obraFields}
         initialValues={editingItem ? {
           descricao: editingItem.descricao ?? editingItem.titulo,

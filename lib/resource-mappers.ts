@@ -83,12 +83,15 @@ export interface MaterialItem {
   descricao: string
   tipo: string
   obra: string
+  instrumento: string
   naipe: string
+  instrumentoNaipe: string
   downloads: number
   arquivo_url?: string
   m_musica_id?: number
   g_naipe_id?: number
   g_instrumento_id?: number
+  g_instrumento_naipe_id?: number
 }
 
 export interface UsuarioItem {
@@ -166,7 +169,7 @@ function normalizeTimeDuration(value: string) {
     return trimmed
   }
 
-  const [, hours, minutes, seconds] = match
+  const [, hours, minutes] = match
 
   return `${hours.padStart(2, "0")}:${minutes}`
 }
@@ -401,6 +404,33 @@ export function mapMaterialItem(item: ApiRecord, index: number): MaterialItem {
   const obraRecord = getRecord(item, ["obra", "m_musica", "music", "repertorio"])
   const naipeRecord = getRecord(item, ["naipe", "g_naipe", "voice", "secao"])
   const instrumentoRecord = getRecord(item, ["g_instrumento", "instrumento", "instrument"])
+  const instrumentoNaipeRecord = getRecord(item, ["g_instrumento_naipe", "instrumento_naipe"])
+  const nestedInstrumentoRecord = instrumentoNaipeRecord
+    ? getRecord(instrumentoNaipeRecord, ["g_instrumento", "instrumento"])
+    : null
+  const nestedNaipeRecord = instrumentoNaipeRecord
+    ? getRecord(instrumentoNaipeRecord, ["g_naipe", "naipe"])
+    : null
+  const nestedInstrumentoDescricao = instrumentoNaipeRecord
+    ? getString(instrumentoNaipeRecord, ["g_instrumento_descricao"], "")
+    : ""
+  const nestedNaipeDescricao = instrumentoNaipeRecord
+    ? getString(instrumentoNaipeRecord, ["g_naipe_descricao"], "")
+    : ""
+  const instrumento = nestedInstrumentoRecord
+    ? getString(nestedInstrumentoRecord, ["descricao", "nome"], "Instrumento não informado")
+    : getString(item, ["g_instrumento_descricao"], "") ||
+      nestedInstrumentoDescricao ||
+      (instrumentoRecord
+        ? getString(instrumentoRecord, ["descricao", "nome"], "Instrumento não informado")
+        : getString(item, ["instrumentoNome", "instrumento"], "Instrumento não informado"))
+  const naipe = nestedNaipeRecord
+    ? getString(nestedNaipeRecord, ["nome", "descricao"], "Geral")
+    : getString(item, ["g_naipe_descricao"], "") ||
+      nestedNaipeDescricao ||
+      (naipeRecord
+        ? getString(naipeRecord, ["nome", "descricao"], "Geral")
+        : getString(item, ["naipeNome", "naipe"], "Geral"))
 
   return {
     id: getString(item, ["id", "uuid", "codigo"], String(index + 1)),
@@ -409,18 +439,36 @@ export function mapMaterialItem(item: ApiRecord, index: number): MaterialItem {
     obra: obraRecord
       ? getString(obraRecord, ["titulo", "nome"], "Obra não informada")
       : getString(item, ["obraNome", "obra", "repertorio"], "Obra não informada"),
-    naipe: naipeRecord
-      ? getString(naipeRecord, ["nome", "descricao"], "Geral")
-      : getString(item, ["naipeNome", "naipe"], "Geral"),
+    instrumento,
+    naipe,
+    instrumentoNaipe: `${instrumento} - ${naipe}`,
     downloads: getNumber(item, ["downloads", "acessos", "downloadCount"]),
     arquivo_url: getString(item, ["arquivo_url"], ""),
     m_musica_id: obraRecord
       ? getNumber(obraRecord, ["id"], 0)
       : getNumber(item, ["m_musica_id"], 0),
-    g_naipe_id: naipeRecord
-      ? getNumber(naipeRecord, ["id"], 0)
-      : getNumber(item, ["g_naipe_id"], 0),
-    g_instrumento_id: getNumber(item, ["g_instrumento_id"], getNumber(instrumentoRecord ?? {}, ["id"], 0)),
+    g_naipe_id: (() => {
+      const id = nestedNaipeRecord
+        ? getNumber(nestedNaipeRecord, ["id"], 0)
+        : naipeRecord
+          ? getNumber(naipeRecord, ["id"], 0)
+          : getNumber(item, ["g_naipe_id"], 0)
+      return id > 0 ? id : undefined
+    })(),
+    g_instrumento_id: (() => {
+      const id = nestedInstrumentoRecord
+        ? getNumber(nestedInstrumentoRecord, ["id"], 0)
+        : getNumber(item, ["g_instrumento_id"], getNumber(instrumentoRecord ?? {}, ["id"], 0))
+      return id > 0 ? id : undefined
+    })(),
+    g_instrumento_naipe_id: (() => {
+      const id = getNumber(
+        item,
+        ["g_instrumento_naipe_id"],
+        getNumber(instrumentoNaipeRecord ?? {}, ["id"], 0)
+      )
+      return id > 0 ? id : undefined
+    })(),
   }
 }
 

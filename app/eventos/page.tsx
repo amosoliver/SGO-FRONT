@@ -242,7 +242,7 @@ export default function EventosPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar evento" : "Novo evento"}
-        description="Preencha os dados para salvar no endpoint m_eventos."
+        description="Preencha os dados do evento."
         fields={eventoFields}
         initialValues={editingItem ? {
           ...editingItem,

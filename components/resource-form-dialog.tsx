@@ -40,6 +40,8 @@ interface ResourceFormOption {
   value: string | number
 }
 
+type ReferenceOptionLabelResolver = (record: Record<string, unknown>) => string
+
 export interface ResourceFormField {
   name: string
   label: string
@@ -50,6 +52,7 @@ export interface ResourceFormField {
   options?: ResourceFormOption[]
   referenceEndpoint?: string
   referenceLabelKeys?: string[]
+  referenceOptionLabel?: ReferenceOptionLabelResolver
   referenceValueKey?: string
   valueType?: "string" | "number"
   cols?: 1 | 2
@@ -155,11 +158,13 @@ function resolveOptions(field: ResourceFormField, records: Record<string, Record
 
   return (records[field.referenceEndpoint] ?? []).map((record) => ({
     value: String(record[field.referenceValueKey ?? "id"] ?? ""),
-    label: getString(
-      record,
-      field.referenceLabelKeys ?? ["descricao", "nome", "email", "sigla"],
-      String(record[field.referenceValueKey ?? "id"] ?? "Sem descrição")
-    ),
+    label: field.referenceOptionLabel
+      ? field.referenceOptionLabel(record)
+      : getString(
+          record,
+          field.referenceLabelKeys ?? ["descricao", "nome", "email", "sigla"],
+          String(record[field.referenceValueKey ?? "id"] ?? "Sem descrição")
+        ),
   }))
 }
 

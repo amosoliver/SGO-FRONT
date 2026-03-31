@@ -111,7 +111,7 @@ export default function CoraisPage() {
     <>
       <ResourceTablePage
         title="Corais"
-        description="Visão do endpoint c_corais para acompanhar grupos, regência e capacidade"
+        description="Acompanhe grupos, regência e capacidade dos corais."
         searchPlaceholder="Buscar coral..."
         createLabel="Novo Coral"
         searchValue={search}
@@ -174,7 +174,7 @@ export default function CoraisPage() {
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title={editingItem ? "Editar coral" : "Novo coral"}
-        description="Preencha os dados para salvar no endpoint c_corais."
+        description="Preencha os dados do coral."
         fields={coralFields}
         initialValues={editingItem ? { ...editingItem, descricao: editingItem.descricao ?? editingItem.nome } : { ativo: true }}
         onSubmit={handleSubmit}
