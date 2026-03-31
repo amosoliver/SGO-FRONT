@@ -3,11 +3,11 @@
 import { FileText, Link as LinkIcon, Loader2, Music2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import { NaipeBadge } from '@/src/components/naipe-badge';
-import { Button } from '@/src/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/src/components/ui/sheet';
-import { type ApiRecord, apiResourceRequest, extractCollection } from '@/src/lib/api';
-import { mapMaterialItem, type MaterialItem } from '@/src/lib/resource-mappers';
+import { NaipeBadge } from '@/components/naipe-badge';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { mapMaterialItem, type MaterialItem } from '@/lib/resource-mappers';
+import { type ApiRecord, apiResourceRequest, extractCollection } from '@/services/api';
 
 interface MusicMaterialsViewDialogProps {
   open: boolean;

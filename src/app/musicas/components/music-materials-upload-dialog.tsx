@@ -3,11 +3,11 @@
 import { MinusCircle, Music, Plus, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import { Button } from '@/src/components/ui/button';
-import { Input } from '@/src/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/src/components/ui/select';
-import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from '@/src/components/ui/sheet';
-import { apiResourceRequest, extractCollection, getRecord, getString } from '@/src/lib/api';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { apiResourceRequest, extractCollection, getRecord, getString } from '@/services/api';
 
 interface UploadMaterialDraft {
   descricao: string;
