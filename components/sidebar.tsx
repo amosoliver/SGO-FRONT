@@ -1,202 +1,159 @@
-"use client"
+'use client';
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { cn } from "@/lib/utils"
-import { useAuth } from "@/components/auth-provider"
-import {
-  LayoutDashboard,
-  Users,
-  Music,
-  Calendar,
-  Settings,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
-  Mic2,
-  Shield,
-  KeyRound,
-  LockKeyhole,
-  Menu,
-  X,
-  Building2,
-  Church,
-  Guitar,
-  Disc3,
-  Link2,
-} from "lucide-react"
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
+import { Building2, Calendar, ChevronLeft, ChevronRight, Church, Disc3, Guitar, KeyRound, LayoutDashboard, Link2, LockKeyhole, LogOut, Menu, Mic2, Music, Shield, Users, X } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+import { useAuth } from '@/components/auth-provider';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 const menuItems = [
   {
-    title: "Dashboard",
-    href: "/",
+    title: 'Dashboard',
+    href: '/',
     icon: LayoutDashboard,
   },
   {
-    title: "Pessoas",
-    href: "/pessoas",
+    title: 'Pessoas',
+    href: '/pessoas',
     icon: Users,
   },
   {
-    title: "Naipes",
-    href: "/naipes",
+    title: 'Naipes',
+    href: '/naipes',
     icon: Mic2,
   },
   {
-    title: "Instrumentos",
-    href: "/instrumentos",
+    title: 'Instrumentos',
+    href: '/instrumentos',
     icon: Disc3,
   },
   {
-    title: "Instr. x Naipes",
-    href: "/instrumentos-naipes",
+    title: 'Instr. x Naipes',
+    href: '/instrumentos-naipes',
     icon: Link2,
   },
   {
-    title: "Músicas",
-    href: "/musicas",
+    title: 'Músicas',
+    href: '/musicas',
     icon: Music,
   },
   {
-    title: "Eventos",
-    href: "/eventos",
+    title: 'Eventos',
+    href: '/eventos',
     icon: Calendar,
   },
   {
-    title: "Corais",
-    href: "/corais",
+    title: 'Corais',
+    href: '/corais',
     icon: Building2,
   },
   {
-    title: "Orquestras",
-    href: "/orquestras",
+    title: 'Orquestras',
+    href: '/orquestras',
     icon: Guitar,
   },
   {
-    title: "Igrejas",
-    href: "/igrejas",
+    title: 'Igrejas',
+    href: '/igrejas',
     icon: Church,
   },
   {
-    title: "Usuários",
-    href: "/usuarios",
+    title: 'Usuários',
+    href: '/usuarios',
     icon: Shield,
   },
   {
-    title: "Perfis",
-    href: "/perfis",
+    title: 'Perfis',
+    href: '/perfis',
     icon: KeyRound,
   },
   {
-    title: "Permissões",
-    href: "/permissoes",
+    title: 'Permissões',
+    href: '/permissoes',
     icon: LockKeyhole,
   },
-  {
-    title: "Configurações",
-    href: "/configuracoes",
-    icon: Settings,
-  },
-]
+];
 
 interface SidebarProps {
-  onCollapsedChange?: (collapsed: boolean) => void
+  onCollapsedChange?: (collapsed: boolean) => void;
 }
 
 export function Sidebar({ onCollapsedChange }: SidebarProps) {
-  const pathname = usePathname()
-  const { logout, user } = useAuth()
-  const [collapsed, setCollapsed] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const pathname = usePathname();
+  const { logout, user } = useAuth();
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const closeMobileMenu = () => setMobileOpen(false);
 
-  const userName = user?.nome?.trim() || "Usuário"
-  const userIdentifier = user?.email?.trim() || "Sessão ativa"
+  const userName = user?.nome?.trim() || 'Usuário';
   const userInitials = userName
-    .split(" ")
+    .split(' ')
     .filter(Boolean)
-    .map((part) => part[0])
-    .join("")
+    .map(part => part[0])
+    .join('')
     .slice(0, 2)
-    .toUpperCase()
+    .toUpperCase();
 
   useEffect(() => {
-    onCollapsedChange?.(collapsed)
-  }, [collapsed, onCollapsedChange])
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileOpen(false)
-  }, [pathname])
+    onCollapsedChange?.(collapsed);
+  }, [collapsed, onCollapsedChange]);
 
   // Close mobile menu on resize
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
-        setMobileOpen(false)
+        setMobileOpen(false);
       }
-    }
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <>
       {/* Mobile menu button */}
-      <Button
-        variant="ghost"
-        size="icon"
-        className="fixed left-4 top-4 z-50 lg:hidden"
-        onClick={() => setMobileOpen(!mobileOpen)}
-      >
-        {mobileOpen ? (
-          <X className="h-5 w-5" />
-        ) : (
-          <Menu className="h-5 w-5" />
-        )}
+      <Button variant="ghost" size="icon" className="fixed top-4 left-4 z-50 lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
+        {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </Button>
 
       {/* Mobile overlay */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
+      {mobileOpen && <div className="bg-background/80 fixed inset-0 z-40 backdrop-blur-sm lg:hidden" onClick={() => setMobileOpen(false)} />}
 
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed left-0 top-0 z-40 h-screen border-r border-border bg-sidebar transition-all duration-300",
+          'border-border bg-sidebar fixed top-0 left-0 z-40 h-screen border-r transition-all duration-300',
           // Desktop
-          "hidden lg:block",
-          collapsed ? "lg:w-16" : "lg:w-64",
+          'hidden lg:block',
+          collapsed ? 'lg:w-16' : 'lg:w-64',
           // Mobile
-          mobileOpen && "block w-64"
+          mobileOpen && 'block w-64'
         )}
       >
         <div className="flex h-full flex-col">
           {/* Logo */}
-          <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-4">
+          <div className="border-sidebar-border flex h-16 items-center justify-between border-b px-4">
             {!collapsed && (
-              <Link href="/" className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/25">
-                  <Music className="h-5 w-5 text-primary-foreground" />
+              <Link href="/" className="flex items-center gap-2" onClick={closeMobileMenu}>
+                <div className="bg-primary shadow-primary/25 flex h-9 w-9 items-center justify-center rounded-xl shadow-lg">
+                  <Music className="text-primary-foreground h-5 w-5" />
                 </div>
-                <span className="text-xl font-bold text-foreground">SGC</span>
+                <span className="text-foreground text-xl font-bold">SGC</span>
               </Link>
             )}
             {collapsed && (
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/25 mx-auto">
-                <Music className="h-5 w-5 text-primary-foreground" />
+              <div className="bg-primary shadow-primary/25 mx-auto flex h-9 w-9 items-center justify-center rounded-xl shadow-lg">
+                <Music className="text-primary-foreground h-5 w-5" />
               </div>
             )}
             <button
               onClick={() => setCollapsed(!collapsed)}
               className={cn(
-                "rounded-md p-1.5 text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors hidden lg:flex",
-                collapsed && "absolute -right-3 top-6 bg-sidebar border border-sidebar-border rounded-full"
+                'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hidden rounded-md p-1.5 transition-colors lg:flex',
+                collapsed && 'bg-sidebar border-sidebar-border absolute top-6 -right-3 rounded-full border'
               )}
             >
               {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -204,50 +161,44 @@ export function Sidebar({ onCollapsedChange }: SidebarProps) {
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 space-y-1 p-3 overflow-y-auto">
-            {menuItems.map((item) => {
-              const isActive = pathname === item.href
+          <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+            {menuItems.map(item => {
+              const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={closeMobileMenu}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
-                    isActive
-                      ? "bg-primary/15 text-primary shadow-sm"
-                      : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
+                    isActive ? 'bg-primary/15 text-primary shadow-sm' : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                   )}
                 >
-                  <item.icon className={cn("h-5 w-5 shrink-0", isActive && "text-primary")} />
+                  <item.icon className={cn('h-5 w-5 shrink-0', isActive && 'text-primary')} />
                   {!collapsed && <span>{item.title}</span>}
                 </Link>
-              )
+              );
             })}
           </nav>
 
           {/* User section */}
-          <div className="border-t border-sidebar-border p-3">
-            <div
-              className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5",
-                collapsed && "justify-center"
-              )}
-            >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary text-sm font-semibold">
-                {userInitials || "SG"}
-              </div>
+          <div className="border-sidebar-border border-t p-3">
+            <div className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5', collapsed && 'justify-center')}>
+              <div className="bg-primary/20 text-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold">{userInitials || 'SG'}</div>
               {!collapsed && (
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground truncate">{userName}</p>
-                  <p className="text-xs text-muted-foreground truncate">{userIdentifier}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-foreground truncate text-sm font-medium">{userName}</p>
                 </div>
               )}
             </div>
             <button
-              onClick={logout}
+              onClick={() => {
+                closeMobileMenu();
+                logout();
+              }}
               className={cn(
-                "mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-destructive transition-colors",
-                collapsed && "justify-center"
+                'text-muted-foreground hover:bg-sidebar-accent hover:text-destructive mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+                collapsed && 'justify-center'
               )}
             >
               <LogOut className="h-5 w-5 shrink-0" />
@@ -257,5 +208,5 @@ export function Sidebar({ onCollapsedChange }: SidebarProps) {
         </div>
       </aside>
     </>
-  )
+  );
 }

@@ -1,21 +1,14 @@
-import { FlatCompat } from '@eslint/eslintrc';
+import { defineConfig } from 'eslint/config';
+import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin';
+import nextVitals from 'eslint-config-next/core-web-vitals';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unusedImports from 'eslint-plugin-unused-imports';
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+export default defineConfig([
+  ...nextVitals,
   {
-    ignores: ['node_modules', '.next', 'dist', 'build', 'next-env.d.ts'],
     plugins: {
+      '@typescript-eslint': typescriptEslintPlugin,
       'simple-import-sort': simpleImportSort,
       'unused-imports': unusedImports,
     },
@@ -46,6 +39,4 @@ const eslintConfig = [
       },
     },
   },
-];
-
-export default eslintConfig;
+]);
